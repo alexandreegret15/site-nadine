@@ -452,3 +452,11 @@ footer .cols a[href^="mailto"]{word-break:break-all}
 .faq-titre{max-width:820px;margin:40px auto 16px;font-size:1.5rem;color:var(--accent-text)}
 .faq-titre:first-child{margin-top:0}
 #faq .note{max-width:820px;margin:32px auto 0;color:var(--muted);font-size:.9rem}
+/* Bandeau Propriétés Privées / Nadine Malfilatre (accueil sous la photo, page Contact) : tout le bandeau appelle le 06 81 51 62 89 */
+.bandeau-nm{display:block;max-width:1160px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(19,36,63,.12);transition:transform .2s}
+.bandeau-nm:hover{transform:translateY(-2px)}
+.bandeau-nm img{width:100%;height:auto;aspect-ratio:4/1}
+@media (max-width:640px){.bandeau-nm{border-radius:10px}.bandeau-nm img{aspect-ratio:900/314}}
+.zone-bandeau{background:var(--band)}
+.zone-bandeau .wrap{padding-block:28px}
+.contact-bandeau{margin-bottom:40px}
