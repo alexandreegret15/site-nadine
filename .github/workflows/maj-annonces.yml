@@ -1,10 +1,10 @@
-# Met à jour les annonces chaque jour à 6 h (heure de Paris en hiver), construit le blog et republie le site.
+# Met à jour les annonces trois fois par jour, à 9 h, 15 h et 19 h (heure de Paris en hiver ; une heure plus tard l'été), construit le blog et republie le site.
 # Se lance aussi à chaque modification du dépôt (ex. un article enregistré dans Pages CMS).
 name: Mise à jour des annonces
 
 on:
   schedule:
-    - cron: "0 5 * * *"   # 05:00 UTC = 06:00 Paris (07:00 l'été)
+    - cron: "0 8,14,18 * * *"   # 08:00, 14:00, 18:00 UTC = 9 h, 15 h, 19 h à Paris en hiver (10 h, 16 h, 20 h l'été)
   workflow_dispatch:       # bouton "Run workflow" pour lancer à la main
   push:
     branches: [main]
