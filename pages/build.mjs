@@ -21,6 +21,8 @@ export const PAGES = [
     description: "Nadine Malfilatre, conseillère immobilière Propriétés Privées à Honfleur : estimation offerte, vente et achat de maisons et appartements à Honfleur, Beuzeville, Pont-l'Évêque et sur toute la Côte Normande." },
   { fichier: "biens.html", nom: "Biens à vendre", titre: "Maisons et appartements à vendre à Honfleur et alentours | N. Malfilatre",
     description: "Les biens à vendre de Nadine Malfilatre, conseillère Propriétés Privées : maisons et appartements à Honfleur, Beuzeville et sur la Côte Normande, prix honoraires inclus." },
+  { fichier: "vendre-mon-bien.html", nom: "Vendre mon bien", titre: "Vendre sa maison à Honfleur et sur la Côte Normande | N. Malfilatre",
+    description: "Vendre votre maison ou appartement à Honfleur, Beuzeville, Pont-l'Évêque ou Deauville : les 8 étapes, le juste prix, la préparation des visites et le guide du vendeur offert par Nadine Malfilatre." },
   { fichier: "estimation.html", nom: "Estimation", titre: "Estimation immobilière gratuite Côte Normande | N. Malfilatre",
     description: "Estimez gratuitement votre maison ou votre appartement en Normandie à partir des ventes notariées (DVF), puis obtenez un avis de valeur offert par Nadine Malfilatre." },
   { fichier: "qui-suis-je.html", nom: "Qui suis-je ?", titre: "Qui suis-je ? Nadine Malfilatre, conseillère immobilière",
@@ -114,7 +116,7 @@ function planHTML(biens, communes) {
   const bloc = (titre, items) => items.length ? `<div class="plan-bloc"><h2>${titre}</h2><ul>${items.join("")}</ul></div>` : "";
   const nom = (f) => PAGES.find((p) => p.fichier === f)?.nom || "Accueil";
   return `<div class="plan">
-${bloc("Le site", ["index.html", "biens.html", "estimation.html", "qui-suis-je.html", "apporteur-affaires.html", "faq.html", "contact.html"].map((f) => lien(f, nom(f))))}
+${bloc("Le site", ["index.html", "biens.html", "vendre-mon-bien.html", "estimation.html", "qui-suis-je.html", "apporteur-affaires.html", "faq.html", "contact.html"].map((f) => lien(f, nom(f))))}
 ${bloc("Biens à vendre", biens.map((a) => lien(a.chemin, a.titreSeo)))}
 ${bloc("Immobilier par commune", communes.map((c) => lien(c.fichier, `Immobilier à ${c.nom}`)))}
 ${bloc("Actualités et conseils", [lien("blog/index.html", "Toutes les actualités"), ...articles.map((a) => lien(`blog/${a.slug}.html`, a.titre))])}

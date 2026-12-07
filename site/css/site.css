@@ -460,3 +460,17 @@ footer .cols a[href^="mailto"]{word-break:break-all}
 .zone-bandeau{background:var(--band)}
 .zone-bandeau .wrap{padding-block:28px}
 .contact-bandeau{margin-bottom:40px}
+/* Page « Vendre mon bien » */
+.etapes-clair{display:grid;grid-template-columns:1fr 1fr;gap:22px 40px}
+.etapes-clair li::before{color:var(--warm);background:var(--surface)}
+.etapes-clair span{color:var(--muted)}
+.cols-2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.cols-2>*{min-width:0}
+.cols-2 h3{font-size:1.3rem;margin:0 0 14px}
+.liste-simple{margin:0;padding-left:1.2em;display:grid;gap:12px;color:var(--muted)}
+.liste-simple b{color:var(--ink)}
+.liste-simple.pieges li::marker{color:var(--pp)}
+.points.points-1{grid-template-columns:1fr;margin-top:0}
+.points.points-1 li{font-weight:500}
+.citation{margin:40px auto 0;max-width:46em;padding:22px 28px;border-left:4px solid var(--gold);background:var(--band);border-radius:0 14px 14px 0;font-family:var(--display);font-size:1.15rem;font-style:italic;color:var(--ink)}
+@media (max-width:860px){.etapes-clair,.cols-2{grid-template-columns:1fr}}
