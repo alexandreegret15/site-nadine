@@ -1,9 +1,23 @@
 # Configuration de l'éditeur en ligne Pages CMS (https://app.pagescms.org).
-# Nadine ou Alexandre s'y connectent avec leur compte GitHub et écrivent les articles
-# dans un formulaire, sans toucher au code. Chaque enregistrement republie le site (≈ 2 min).
+# Alexandre (compte GitHub) gère le projet ; Nadine y est invitée par e-mail comme
+# « collaboratrice » : pas besoin de compte GitHub, elle ne voit que les Actualités.
+# Chaque enregistrement republie le site (≈ 2 min). Mise en route : README.md, « Écrire un article »
+settings:
+  content:
+    merge: true          # garde les champs non affichés (ex. a_verifier) quand Nadine enregistre
+  commit:
+    identity: user       # l'historique montre qui a écrit quoi
+    templates:
+      create: "Actualités : nouvel article {filename}"
+      update: "Actualités : modification de {filename}"
+      delete: "Actualités : suppression de {filename}"
+      rename: "Actualités : {oldFilename} renommé en {newFilename}"
 media:
   input: site/img/blog
   output: /img/blog
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe           # noms de photos sans accents ni espaces
+  maxsize: 15MB          # photos de téléphone acceptées ; le site les réduit tout seul (blog/build.mjs)
 content:
   - name: articles
     label: Actualités
@@ -38,7 +52,7 @@ content:
         label: Résumé (1 ou 2 phrases, affiché sur la liste)
         type: text
       - name: brouillon
-        label: Brouillon (cocher pour ne pas publier tout de suite)
+        label: "Brouillon : cocher pour relire avant de publier (aperçu sur immobilier-normandie-nm.fr/blog/apercu.html)"
         type: boolean
         default: false
       - name: body

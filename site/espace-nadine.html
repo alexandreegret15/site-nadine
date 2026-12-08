@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Espace Nadine · Mes actualités</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#13243F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Espace Nadine">
+<link rel="icon" href="img/logo-nm.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/logo-nm-180.png">
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/espace-nadine.css">
+</head>
+<body>
+<!-- Espace privé de Nadine : écrire, relire et publier ses actualités.
+     Page absente des menus, du plan du site et de Google. Sans clé d'accès, elle ne peut rien modifier.
+     Les articles sont enregistrés dans articles/ du dépôt GitHub ; le site se republie seul en 2 minutes. -->
+<header class="barre">
+  <div class="barre-in">
+    <img src="img/logo-nm.svg" alt="" width="44" height="44">
+    <div class="titre-barre"><strong>Espace Nadine</strong><span>Mes actualités</span></div>
+    <button class="lien-discret" id="deconnexion" hidden>Se déconnecter</button>
+  </div>
+</header>
+
+<!-- Connexion -->
+<main id="ecran-connexion" class="ecran" hidden>
+  <section class="carte accueil">
+    <h1>Bonjour Nadine</h1>
+    <p>Ici, vous écrivez vos actualités et elles apparaissent sur votre site en deux minutes.</p>
+    <form id="form-cle">
+      <label for="cle">Votre clé d'accès</label>
+      <input id="cle" type="password" autocomplete="current-password" placeholder="Collez la clé envoyée par Alexandre" required>
+      <button class="btn" type="submit">Entrer</button>
+      <p class="erreur" id="erreur-cle" hidden></p>
+    </form>
+    <p class="petit">La clé reste enregistrée sur cet appareil : vous ne la saisissez qu'une fois.</p>
+  </section>
+</main>
+
+<!-- Application -->
+<main id="ecran-app" class="ecran" hidden>
+  <nav class="onglets" role="tablist">
+    <button role="tab" data-onglet="ecrire" aria-selected="true">Écrire</button>
+    <button role="tab" data-onglet="liste" aria-selected="false">Mes actualités</button>
+  </nav>
+
+  <!-- Écrire / modifier -->
+  <section id="onglet-ecrire" class="onglet">
+    <div class="grille">
+      <form id="form-article" class="carte" novalidate>
+        <h1 id="titre-form">Nouvelle actualité</h1>
+
+        <label for="f-titre">Titre</label>
+        <input id="f-titre" maxlength="120" placeholder="Ex. : Vendu en 3 semaines à Honfleur" required>
+
+        <span class="label">Catégorie</span>
+        <div class="puces" id="f-categorie" role="radiogroup">
+          <button type="button" role="radio" data-val="Actualité">Actualité</button>
+          <button type="button" role="radio" data-val="Nouveau bien">Nouveau bien</button>
+          <button type="button" role="radio" data-val="Vendu">Vendu</button>
+          <button type="button" role="radio" data-val="Conseil">Conseil</button>
+          <button type="button" role="radio" data-val="Marché local">Marché local</button>
+        </div>
+
+        <span class="label">Photo</span>
+        <div class="photo" id="zone-photo">
+          <img id="photo-apercu" alt="" hidden>
+          <div class="photo-vide" id="photo-vide">
+            <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9Zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+            <span>Ajouter une photo</span>
+          </div>
+          <input id="f-photo" type="file" accept="image/*" aria-label="Choisir une photo">
+        </div>
+        <button type="button" class="lien-discret" id="photo-retirer" hidden>Retirer la photo</button>
+
+        <label for="f-resume">Résumé <small>(1 ou 2 phrases, affichées sur la liste et sur Google)</small></label>
+        <textarea id="f-resume" rows="2" maxlength="300" placeholder="Ex. : Une maison de pêcheur vendue au prix en moins d'un mois."></textarea>
+
+        <label for="f-texte">Texte</label>
+        <div class="outils" aria-label="Mise en forme">
+          <button type="button" data-outil="gras" title="Gras"><b>G</b></button>
+          <button type="button" data-outil="titre" title="Intertitre">Intertitre</button>
+          <button type="button" data-outil="liste" title="Liste à puces">• Liste</button>
+          <button type="button" data-outil="lien" title="Lien">Lien</button>
+        </div>
+        <textarea id="f-texte" rows="10" placeholder="Écrivez comme dans un e-mail. Laissez une ligne vide entre deux paragraphes."></textarea>
+
+        <label for="f-date">Date</label>
+        <input id="f-date" type="date" required>
+
+        <div class="choix-pub">
+          <label class="option"><input type="radio" name="pub" value="publier" checked><span><strong>Publier maintenant</strong><small>Visible par tous dans 2 minutes</small></span></label>
+          <label class="option"><input type="radio" name="pub" value="brouillon"><span><strong>Garder en brouillon</strong><small>Visible seulement par vous, pour relire</small></span></label>
+        </div>
+
+        <p class="erreur" id="erreur-form" hidden></p>
+        <div class="actions">
+          <button class="btn" type="submit" id="bouton-envoyer">Publier</button>
+          <button class="btn btn-clair" type="button" id="bouton-annuler" hidden>Annuler</button>
+        </div>
+      </form>
+
+      <aside class="apercu" aria-label="Aperçu">
+        <span class="sur-titre">Aperçu sur le site</span>
+        <article class="carte-blog">
+          <div class="carte-img" id="ap-img"><span>“</span></div>
+          <div class="carte-txt">
+            <div class="meta"><span class="cat" id="ap-cat">Actualité</span><time id="ap-date"></time></div>
+            <h3 id="ap-titre">Votre titre</h3>
+            <p id="ap-resume">Votre résumé apparaîtra ici.</p>
+          </div>
+        </article>
+        <div class="prose" id="ap-texte"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Liste -->
+  <section id="onglet-liste" class="onglet" hidden>
+    <div class="liste-tete">
+      <h1>Mes actualités</h1>
+      <button class="btn" type="button" id="bouton-nouvelle">+ Nouvelle</button>
+    </div>
+    <p class="petit" id="liste-etat">Chargement…</p>
+    <div id="liste" class="liste"></div>
+  </section>
+
+  <!-- Confirmation -->
+  <section id="onglet-fini" class="onglet" hidden>
+    <div class="carte fini">
+      <div class="coche" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44"><path fill="currentColor" d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6 12-12-1.4-1.4z"/></svg></div>
+      <h1 id="fini-titre">C'est enregistré !</h1>
+      <p id="fini-texte">Votre actualité sera en ligne dans 2 minutes environ.</p>
+      <div class="actions">
+        <a class="btn" id="fini-voir" href="blog/" target="_blank" rel="noopener">Voir sur le site</a>
+        <button class="btn btn-clair" type="button" id="fini-autre">Écrire une autre actualité</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="sablier" id="sablier" hidden><div><span class="rond"></span><p id="sablier-texte">Enregistrement…</p></div></div>
+
+<script src="js/espace-nadine.js"></script>
+</body>
+</html>

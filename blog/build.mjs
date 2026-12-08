@@ -131,7 +131,7 @@ nav a[aria-current]{color:var(--accent-text)}
 .autres h2{margin-bottom:24px}
 </style>`;
 
-function page({ titre, description, corps, actif, image, chemin, graphe }) {
+function page({ titre, description, corps, actif, image, chemin, graphe, cache }) {
   const url = SITE_URL + "blog/" + (chemin || "");
   const imgAbs = image ? new URL(image, url).href : SITE_URL + "img/partage.jpg";
   const g = gabarit();
@@ -143,7 +143,7 @@ function page({ titre, description, corps, actif, image, chemin, graphe }) {
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(titre)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${esc(url)}">
+${cache ? '<meta name="robots" content="noindex,nofollow">\n' : ""}<link rel="canonical" href="${esc(url)}">
 <link rel="icon" href="../img/logo-nm.svg" type="image/svg+xml">
 <meta property="og:type" content="${chemin ? "article" : "website"}">
 <meta property="og:locale" content="fr_FR">
@@ -182,15 +182,20 @@ const appel = `<div class="appel"><div><h2>Un projet immobilier ?</h2><p>Estimat
 
 export function construire() {
   const fichiers = existsSync(dossierArticles) ? readdirSync(dossierArticles).filter((f) => f.toLowerCase().endsWith(".md")) : [];
-  const articles = fichiers
+  const tous = fichiers
     .map((f) => lireArticle(f, readFileSync(join(dossierArticles, f), "utf8")))
-    // Brouillons : jamais publiés ; visibles seulement dans l'aperçu (BROUILLONS=1 npm run blog)
-    .filter((a) => !a.brouillon || process.env.BROUILLONS === "1")
     .sort((a, b) => b.date.localeCompare(a.date) || a.titre.localeCompare(b.titre));
+  // Brouillons : absents des listes, de l'accueil et du plan du site, mais chaque brouillon a
+  // sa page (non référencée, noindex) à la même adresse que l'article publié, pour que Nadine
+  // le relise sur le vrai site. La liste des brouillons est sur blog/apercu.html.
+  // BROUILLONS=1 npm run blog les affiche comme s'ils étaient publiés (aperçu local).
+  const voirTout = process.env.BROUILLONS === "1";
+  const articles = tous.filter((a) => !a.brouillon || voirTout);
+  const brouillons = tous.filter((a) => a.brouillon && !voirTout);
 
   // deux articles au même nom : on numérote
   const vus = new Map();
-  for (const a of articles) { const n = vus.get(a.slug) || 0; vus.set(a.slug, n + 1); if (n) a.slug += "-" + (n + 1); }
+  for (const a of tous) { const n = vus.get(a.slug) || 0; vus.set(a.slug, n + 1); if (n) a.slug += "-" + (n + 1); }
 
   rmSync(sortie, { recursive: true, force: true });
   mkdirSync(sortie, { recursive: true });
@@ -213,8 +218,9 @@ export function construire() {
 <section><div class="wrap">${liste}</div></section>`,
   }));
 
-  for (const a of articles) {
+  for (const a of tous) {
     const autres = articles.filter((x) => x !== a).slice(0, 3);
+    const cache = a.brouillon && !voirTout;
     const couv = a.image ? `<div class="couverture"><img src="${esc(cheminImage(a.image))}" alt="${esc(a.alt)}" onerror="this.parentNode.remove()"></div>` : "";
     writeFileSync(join(sortie, a.slug + ".html"), page({
       titre: `${a.titre} · Nadine Malfilatre`,
@@ -222,7 +228,8 @@ export function construire() {
       description: a.resume,
       image: a.image ? cheminImage(a.image) : "",
       actif: true,
-      graphe: [{
+      cache,
+      graphe: cache ? null : [{
         "@type": "BlogPosting", "@id": SITE_URL + "blog/" + a.slug + ".html#article", headline: a.titre, description: a.resume,
         datePublished: a.date, dateModified: a.modifie || a.date, inLanguage: "fr-FR",
         mainEntityOfPage: SITE_URL + "blog/" + a.slug + ".html",
@@ -237,7 +244,7 @@ export function construire() {
   <div class="meta"><span class="cat">${esc(a.categorie)}</span><time datetime="${a.date}">${dateFR(a.date)}</time><span>· ${a.minutes} min de lecture</span></div>
 </div></section>
 <section class="corps"><div class="wrap">
-  ${a.brouillon ? `<div class="brouillon"><b>Brouillon, non publié : à relire par Nadine.</b>${a.aVerifier.length ? `<ul>${a.aVerifier.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>` : ""}
+  ${a.brouillon ? `<div class="brouillon"><b>Brouillon : cet article n'est pas encore publié.</b> Seules les personnes qui ont ce lien le voient. Pour le publier, décochez « Brouillon » dans l'éditeur puis enregistrez.${a.aVerifier.length ? `<ul>${a.aVerifier.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>` : ""}
   ${couv}
   <article class="prose">
 ${a.html}
@@ -247,6 +254,21 @@ ${a.html}
 ${autres.length ? `<section class="autres band"><div class="wrap"><h2>À lire aussi</h2><div class="articles">${autres.map((x) => carte(x, "")).join("\n")}</div></div></section>` : ""}`,
     }));
   }
+
+  // Page des brouillons à relire (non référencée)
+  writeFileSync(join(sortie, "apercu.html"), page({
+    titre: "Brouillons à relire · Nadine Malfilatre",
+    chemin: "apercu.html",
+    description: "Articles en préparation, pas encore publiés.",
+    actif: true,
+    cache: true,
+    corps: `<section class="blog-hero band"><div class="wrap">
+  <span class="eyebrow">Aperçu</span>
+  <h1>Brouillons à relire</h1>
+  <p class="lead">Ces articles ne sont pas encore publiés : ils n'apparaissent ni dans les Actualités ni sur Google. Cliquez sur un article pour le relire tel qu'il sera en ligne.</p>
+</div></section>
+<section><div class="wrap">${brouillons.length ? `<div class="articles">${brouillons.map((a) => carte(a, "")).join("\n")}</div>` : `<div class="vide">Aucun brouillon en ce moment.</div>`}</div></section>`,
+  }));
 
   // Plan du site pour les moteurs de recherche (accueil + actualités)
   const auj = new Date().toISOString().slice(0, 10);
@@ -268,7 +290,33 @@ ${urls.map(([u, d, p]) => `  <url><loc>${esc(u)}</loc><lastmod>${d}</lastmod><pr
   return articles;
 }
 
+// Photos envoyées depuis un téléphone (souvent 4000 px, 5 Mo) : réduites à 1600 px max,
+// remises à l'endroit (orientation EXIF) et recompressées, pour un site rapide.
+// Une photo déjà réduite n'est plus touchée. Sans sharp, on laisse les photos telles quelles.
+export async function reduirePhotos(dossier = join(site, "img", "blog"), max = 1600) {
+  let sharp;
+  try { sharp = (await import("sharp")).default; } catch { return 0; }
+  if (!existsSync(dossier)) return 0;
+  let n = 0;
+  for (const f of readdirSync(dossier)) {
+    if (!/\.(jpe?g|png|webp)$/i.test(f)) continue;
+    const chemin = join(dossier, f);
+    try {
+      const meta = await sharp(chemin).metadata();
+      const tourne = (meta.orientation || 1) > 1;
+      if ((meta.width || 0) <= max && (meta.height || 0) <= max && !tourne) continue;
+      let img = sharp(chemin).rotate().resize({ width: max, height: max, fit: "inside", withoutEnlargement: true });
+      img = /png$/i.test(f) ? img.png({ compressionLevel: 9 }) : /webp$/i.test(f) ? img.webp({ quality: 80 }) : img.jpeg({ quality: 80, mozjpeg: true });
+      writeFileSync(chemin, await img.toBuffer());
+      n++;
+    } catch (e) { console.warn(`Photo ${f} non réduite : ${e.message}`); }
+  }
+  return n;
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const r = await reduirePhotos();
+  if (r) console.log(`Blog : ${r} photo(s) réduite(s) dans site/img/blog/`);
   const a = construire();
   console.log(`Blog : ${a.length} article(s) publié(s) dans site/blog/`);
 }
