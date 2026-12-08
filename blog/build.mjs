@@ -3,7 +3,7 @@
 // et site/blog/articles.json (lu par la page d'accueil pour afficher les 3 derniers).
 // L'en-tête, le pied de page et tout le style sont repris de site/index.html :
 // une modification de la charte sur l'accueil s'applique donc aussi au blog.
-import { readFileSync, writeFileSync, readdirSync, rmSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, rmSync, mkdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
@@ -58,6 +58,11 @@ export function lireArticle(fichier, contenu) {
     aVerifier: [].concat(data.a_verifier || []).map(String),
     resume: String(data.resume || "").trim() || texte.slice(0, 180).replace(/\s\S*$/, "") + "…",
     brouillon: data.brouillon === true || data.brouillon === "true",
+    // Publication programmée (Espace Nadine) : date et heure avec fuseau, ex. "2026-12-10T09:00:00+01:00"
+    publication: (() => { const d = data.publication instanceof Date ? data.publication : data.publication ? new Date(String(data.publication)) : null; return d && !isNaN(d) ? d : null; })(),
+    // Document PDF joint, ex. pdf: "/docs/plaquette.pdf", pdf_titre: "Plaquette du bien"
+    pdf: data.pdf ? String(data.pdf).trim() : "",
+    pdfTitre: String(data.pdf_titre || "").trim(),
     minutes: Math.max(1, Math.round(texte.split(" ").length / 200)),
     mots: texte.split(" ").length,
     modifie: dateISO(data.modifie) || null,
@@ -128,6 +133,12 @@ nav a[aria-current]{color:var(--accent-text)}
 .autres .wrap{padding-block:48px 64px}
 .brouillon{background:#FFF4D6;border:2px dashed var(--gold);border-radius:14px;padding:16px 20px;margin-bottom:28px;font-size:.95rem}
 .brouillon ul{margin:8px 0 0;padding-left:1.2em}
+.pdf{display:flex;align-items:center;gap:14px;margin-top:28px;padding:16px 20px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;background:var(--band);text-decoration:none;color:var(--ink)}
+.pdf svg{color:#B3261E;flex:none}
+.pdf span{display:flex;flex-direction:column}
+.pdf strong{font-family:var(--display);font-size:1.15rem;color:var(--accent-text)}
+.pdf small{color:var(--muted)}
+.pdf:hover{border-color:var(--gold)}
 .autres h2{margin-bottom:24px}
 </style>`;
 
@@ -177,6 +188,21 @@ function carte(a, prefixe = "") {
 </a>`;
 }
 
+const dateHeureFR = (d) => d.toLocaleString("fr-FR", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" }).replace(":", " h ").replace(/ h 00$/, " h").replace(/ 0(\d) h/, " $1 h");
+
+// Bouton de téléchargement du PDF joint (taille lue sur le fichier quand il est dans le site)
+function blocPdf(a) {
+  if (!a.pdf) return "";
+  const href = cheminImage(a.pdf);
+  let taille = "";
+  try { const o = statSync(join(site, a.pdf.replace(/^\/+/, "").replace(/^site\//, ""))).size; taille = o >= 1048576 ? (o / 1048576).toFixed(1).replace(".", ",") + " Mo" : Math.max(1, Math.round(o / 1024)) + " Ko"; } catch {}
+  const nom = a.pdfTitre || a.pdf.split("/").pop().replace(/\.pdf$/i, "").replace(/[-_]+/g, " ");
+  return `<a class="pdf" href="${esc(href)}" target="_blank" rel="noopener" download>
+    <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V9h5.5L13 3.5ZM8 13v5h1.3v-1.6h.8c1 0 1.7-.6 1.7-1.7S11.1 13 10.1 13H8Zm1.3 1.1h.7c.3 0 .6.2.6.6s-.3.6-.6.6h-.7v-1.2ZM12.4 13v5h1.7c1.4 0 2.3-1 2.3-2.5S15.5 13 14.1 13h-1.7Zm1.3 1.1h.3c.7 0 1.1.5 1.1 1.4s-.4 1.4-1.1 1.4h-.3v-2.8Z"/></svg>
+    <span><strong>${esc(nom)}</strong><small>Télécharger le document PDF${taille ? " · " + taille : ""}</small></span>
+  </a>`;
+}
+
 const appel = `<div class="appel"><div><h2>Un projet immobilier ?</h2><p>Estimation offerte, sans engagement. Je vous réponds rapidement.</p></div>
 <a class="btn" href="../contact.html">Me contacter</a></div>`;
 
@@ -190,6 +216,10 @@ export function construire() {
   // le relise sur le vrai site. La liste des brouillons est sur blog/apercu.html.
   // BROUILLONS=1 npm run blog les affiche comme s'ils étaient publiés (aperçu local).
   const voirTout = process.env.BROUILLONS === "1";
+  // Article programmé pas encore à l'heure : traité comme un brouillon (visible seulement par le lien).
+  // La tâche horaire « Publications programmées » republie le site dès que l'heure est passée.
+  const maintenant = new Date();
+  for (const a of tous) if (!a.brouillon && a.publication && a.publication > maintenant) { a.brouillon = true; a.programme = a.publication; }
   const articles = tous.filter((a) => !a.brouillon || voirTout);
   const brouillons = tous.filter((a) => a.brouillon && !voirTout);
 
@@ -244,11 +274,13 @@ export function construire() {
   <div class="meta"><span class="cat">${esc(a.categorie)}</span><time datetime="${a.date}">${dateFR(a.date)}</time><span>· ${a.minutes} min de lecture</span></div>
 </div></section>
 <section class="corps"><div class="wrap">
-  ${a.brouillon ? `<div class="brouillon"><b>Brouillon : cet article n'est pas encore publié.</b> Seules les personnes qui ont ce lien le voient. Pour le publier, décochez « Brouillon » dans l'éditeur puis enregistrez.${a.aVerifier.length ? `<ul>${a.aVerifier.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>` : ""}
+  ${a.programme ? `<div class="brouillon"><b>Programmé : cet article sera publié le ${esc(dateHeureFR(a.programme))}.</b> D'ici là, seules les personnes qui ont ce lien le voient.</div>` : ""}
+  ${a.brouillon && !a.programme ? `<div class="brouillon"><b>Brouillon : cet article n'est pas encore publié.</b> Seules les personnes qui ont ce lien le voient. Pour le publier, décochez « Brouillon » dans l'éditeur puis enregistrez.${a.aVerifier.length ? `<ul>${a.aVerifier.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>` : ""}
   ${couv}
   <article class="prose">
 ${a.html}
   </article>
+  ${blocPdf(a)}
   ${appel}
 </div></section>
 ${autres.length ? `<section class="autres band"><div class="wrap"><h2>À lire aussi</h2><div class="articles">${autres.map((x) => carte(x, "")).join("\n")}</div></div></section>` : ""}`,
@@ -257,15 +289,15 @@ ${autres.length ? `<section class="autres band"><div class="wrap"><h2>À lire au
 
   // Page des brouillons à relire (non référencée)
   writeFileSync(join(sortie, "apercu.html"), page({
-    titre: "Brouillons à relire · Nadine Malfilatre",
+    titre: "Brouillons et articles programmés · Nadine Malfilatre",
     chemin: "apercu.html",
     description: "Articles en préparation, pas encore publiés.",
     actif: true,
     cache: true,
     corps: `<section class="blog-hero band"><div class="wrap">
   <span class="eyebrow">Aperçu</span>
-  <h1>Brouillons à relire</h1>
-  <p class="lead">Ces articles ne sont pas encore publiés : ils n'apparaissent ni dans les Actualités ni sur Google. Cliquez sur un article pour le relire tel qu'il sera en ligne.</p>
+  <h1>Brouillons et articles programmés</h1>
+  <p class="lead">Ces articles ne sont pas encore publiés (brouillons, ou programmés pour plus tard) : ils n'apparaissent ni dans les Actualités ni sur Google. Cliquez sur un article pour le relire tel qu'il sera en ligne.</p>
 </div></section>
 <section><div class="wrap">${brouillons.length ? `<div class="articles">${brouillons.map((a) => carte(a, "")).join("\n")}</div>` : `<div class="vide">Aucun brouillon en ce moment.</div>`}</div></section>`,
   }));
@@ -285,7 +317,7 @@ ${urls.map(([u, d, p]) => `  <url><loc>${esc(u)}</loc><lastmod>${d}</lastmod><pr
 `);
 
   writeFileSync(join(sortie, "articles.json"), JSON.stringify({
-    articles: articles.filter((a) => !a.brouillon).map(({ html, brouillon, aVerifier, alt, mots, modifie, ...reste }) => ({ ...reste, image: cheminImage(reste.image, ""), url: `blog/${reste.slug}.html` })),
+    articles: articles.filter((a) => !a.brouillon).map(({ html, brouillon, aVerifier, alt, mots, modifie, publication, programme, pdf, pdfTitre, ...reste }) => ({ ...reste, image: cheminImage(reste.image, ""), url: `blog/${reste.slug}.html` })),
   }, null, 2));
   return articles;
 }
