@@ -7,7 +7,8 @@
   const BRANCHE = "main";
   const API = "https://api.github.com/repos/" + DEPOT + "/contents/";
   const CLE = "nm-espace-cle";
-  const CONNUS = ["title", "date", "categorie", "image", "resume", "brouillon"];
+  const CONNUS = ["title", "date", "categorie", "image", "resume", "brouillon", "publication", "pdf", "pdf_titre"];
+  const PDF_MAX = 15 * 1024 * 1024;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -85,6 +86,9 @@
     const lignes = ["---", "title: " + JSON.stringify(d.title), "date: " + d.date, "categorie: " + JSON.stringify(d.categorie)];
     if (d.image) lignes.push("image: " + JSON.stringify(d.image));
     if (d.resume) lignes.push("resume: " + JSON.stringify(d.resume));
+    if (d.publication) lignes.push("publication: " + JSON.stringify(d.publication));
+    if (d.pdf) lignes.push("pdf: " + JSON.stringify(d.pdf));
+    if (d.pdf && d.pdf_titre) lignes.push("pdf_titre: " + JSON.stringify(d.pdf_titre));
     lignes.push("brouillon: " + (d.brouillon ? "true" : "false"), ...autres, "---", "");
     return lignes.join("\n") + corps.trim() + "\n";
   }
@@ -99,14 +103,22 @@
       return "<p>" + enLigne(b).replace(/\n/g, "<br>") + "</p>";
     }).join("");
   }
+  // Programmation : "2026-12-10T09:00" (heure de l'appareil) <-> "2026-12-10T09:00:00+01:00"
+  const deux = (n) => String(n).padStart(2, "0");
+  const localVersIso = (v) => { const d = new Date(v); const o = -d.getTimezoneOffset(); return v.slice(0, 16) + ":00" + (o >= 0 ? "+" : "-") + deux(Math.floor(Math.abs(o) / 60)) + ":" + deux(Math.abs(o) % 60); };
+  const isoVersLocal = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.getFullYear() + "-" + deux(d.getMonth() + 1) + "-" + deux(d.getDate()) + "T" + deux(d.getHours()) + ":" + deux(d.getMinutes()); };
+  const quandFR = (iso) => { const d = new Date(iso); return d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) + " à " + d.getHours() + " h" + (d.getMinutes() ? deux(d.getMinutes()) : ""); };
+  const tailleFR = (o) => o >= 1048576 ? (o / 1048576).toFixed(1).replace(".", ",") + " Mo" : Math.max(1, Math.round(o / 1024)) + " Ko";
   const dateFR = (iso) => iso ? new Date(iso + "T12:00:00Z").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "";
   const cheminImg = (src) => !src ? "" : /^(https?:|data:|blob:)/.test(src) ? src : src.replace(/^\/+/, "").replace(/^site\//, "");
 
   // ---------- Formulaire ----------
-  const f = { titre: $("#f-titre"), resume: $("#f-resume"), texte: $("#f-texte"), date: $("#f-date"), photo: $("#f-photo") };
+  const f = { titre: $("#f-titre"), resume: $("#f-resume"), texte: $("#f-texte"), date: $("#f-date"), photo: $("#f-photo"), pdf: $("#f-pdf"), pdfTitre: $("#f-pdf-titre"), programme: $("#f-programme") };
   let edition = null;      // { chemin, sha, autres, image } quand on modifie un article existant
   let photoNouvelle = null; // { blob, url }
   let photoActuelle = "";
+  let pdfNouveau = null;    // File choisi
+  let pdfActuel = "";       // chemin déjà enregistré, ex. /docs/x.pdf
   let categorie = "Actualité";
 
   function choisirCategorie(v) {
@@ -138,6 +150,26 @@
   });
   $("#photo-retirer").addEventListener("click", () => { photoNouvelle = null; photoActuelle = ""; majPhoto(); });
 
+  // ---------- PDF joint ----------
+  const nomDepuisFichier = (n) => n.replace(/\.pdf$/i, "").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+  function majPdf() {
+    const a = !!(pdfNouveau || pdfActuel);
+    $("#pdf-joint").hidden = !a; $("#pdf-titre-zone").hidden = !a; $("#pdf-choisir").hidden = a;
+    if (pdfNouveau) { $("#pdf-nom").textContent = pdfNouveau.name; $("#pdf-taille").textContent = "PDF · " + tailleFR(pdfNouveau.size); }
+    else if (pdfActuel) { $("#pdf-nom").textContent = pdfActuel.split("/").pop(); $("#pdf-taille").textContent = "Déjà en ligne"; }
+    majApercu();
+  }
+  f.pdf.addEventListener("change", () => {
+    const fichier = f.pdf.files[0]; f.pdf.value = ""; if (!fichier) return;
+    if (!/pdf$/i.test(fichier.type) && !/\.pdf$/i.test(fichier.name)) { erreur("Ce fichier n'est pas un PDF."); return; }
+    if (fichier.size > PDF_MAX) { erreur("Ce PDF est trop lourd (" + tailleFR(fichier.size) + "). Maximum : 15 Mo."); return; }
+    erreur(""); pdfNouveau = fichier;
+    if (!f.pdfTitre.value.trim()) f.pdfTitre.value = nomDepuisFichier(fichier.name);
+    majPdf();
+  });
+  $("#pdf-retirer").addEventListener("click", () => { pdfNouveau = null; pdfActuel = ""; f.pdfTitre.value = ""; majPdf(); });
+  f.pdfTitre.addEventListener("input", () => majApercu());
+
   // Boutons de mise en forme
   document.querySelectorAll("[data-outil]").forEach((b) => b.addEventListener("click", () => {
     const t = f.texte, d = t.selectionStart, fin = t.selectionEnd, sel = t.value.slice(d, fin);
@@ -157,21 +189,34 @@
     const src = photoNouvelle ? photoNouvelle.url : cheminImg(photoActuelle);
     $("#ap-img").innerHTML = src ? '<img alt="" src="' + esc(src) + '">' : "<span>“</span>";
     $("#ap-texte").innerHTML = rendu(f.texte.value);
+    const avecPdf = !!(pdfNouveau || pdfActuel);
+    $("#ap-pdf").hidden = !avecPdf;
+    if (avecPdf) $("#ap-pdf-nom").textContent = f.pdfTitre.value.trim() || nomDepuisFichier((pdfNouveau ? pdfNouveau.name : pdfActuel.split("/").pop()));
   }
   [f.titre, f.resume, f.texte, f.date].forEach((el) => el.addEventListener("input", majApercu));
   document.querySelectorAll('input[name=pub]').forEach((r) => r.addEventListener("change", majBouton));
-  function majBouton() { $("#bouton-envoyer").textContent = document.querySelector("input[name=pub]:checked").value === "publier" ? "Publier" : "Enregistrer le brouillon"; }
+  const mode = () => document.querySelector("input[name=pub]:checked").value;
+  function majBouton() {
+    const m = mode();
+    $("#bouton-envoyer").textContent = m === "publier" ? "Publier" : m === "programmer" ? "Programmer" : "Enregistrer le brouillon";
+    $("#zone-programme").hidden = m !== "programmer";
+    $("#zone-date").hidden = m === "programmer";
+    if (m === "programmer" && !f.programme.value) { const d = new Date(Date.now() + 864e5); d.setHours(9, 0, 0, 0); f.programme.value = isoVersLocal(d.toISOString()); }
+    if (m === "programmer" && f.programme.value) f.date.value = f.programme.value.slice(0, 10);
+    majApercu();
+  }
+  f.programme.addEventListener("input", () => { if (f.programme.value) f.date.value = f.programme.value.slice(0, 10); majApercu(); });
 
   function erreur(msg) { const e = $("#erreur-form"); e.hidden = !msg; e.textContent = msg || ""; if (msg) e.scrollIntoView({ block: "center", behavior: "smooth" }); }
   function sablier(texte) { $("#sablier").hidden = !texte; if (texte) $("#sablier-texte").textContent = texte; }
 
   function nouveau() {
-    edition = null; photoNouvelle = null; photoActuelle = "";
+    edition = null; photoNouvelle = null; photoActuelle = ""; pdfNouveau = null; pdfActuel = ""; f.pdfTitre.value = ""; f.programme.value = "";
     f.titre.value = f.resume.value = f.texte.value = "";
     f.date.value = new Date().toLocaleDateString("sv-SE");
     document.querySelector('input[name=pub][value=publier]').checked = true;
     $("#titre-form").textContent = "Nouvelle actualité"; $("#bouton-annuler").hidden = true;
-    choisirCategorie("Actualité"); majPhoto(); majBouton(); erreur(""); onglet("ecrire");
+    choisirCategorie("Actualité"); majPhoto(); majPdf(); majBouton(); erreur(""); onglet("ecrire");
   }
 
   $("#form-article").addEventListener("submit", async (ev) => {
@@ -179,8 +224,14 @@
     const titre = f.titre.value.trim();
     if (!titre) { erreur("Il manque le titre."); f.titre.focus(); return; }
     if (!f.texte.value.trim()) { erreur("Il manque le texte de l'actualité."); f.texte.focus(); return; }
-    const brouillon = document.querySelector("input[name=pub]:checked").value === "brouillon";
-    const date = f.date.value || new Date().toLocaleDateString("sv-SE");
+    const m = mode(), brouillon = m === "brouillon";
+    let publication = "";
+    if (m === "programmer") {
+      if (!f.programme.value) { erreur("Choisissez la date et l'heure de publication."); f.programme.focus(); return; }
+      if (new Date(f.programme.value) <= new Date()) { erreur("Cette date est déjà passée. Choisissez une date à venir, ou « Maintenant »."); f.programme.focus(); return; }
+      publication = localVersIso(f.programme.value);
+    }
+    const date = (m === "programmer" ? f.programme.value.slice(0, 10) : f.date.value) || new Date().toLocaleDateString("sv-SE");
     const chemin = edition ? edition.chemin : "articles/" + date + "-" + slug(titre) + ".md";
     $("#bouton-envoyer").disabled = true;
     try {
@@ -192,19 +243,27 @@
         await gh("site/img/blog/" + nomPhoto, { method: "PUT", body: JSON.stringify({ message: "Actualités : photo " + nomPhoto, content: versB64(octets), branch: BRANCHE }) });
         image = "/img/blog/" + nomPhoto;
       }
-      sablier(brouillon ? "Enregistrement du brouillon…" : "Publication…");
+      let pdf = pdfActuel;
+      if (pdfNouveau) {
+        sablier("Envoi du PDF…");
+        const nomPdf = date + "-" + (slug(nomDepuisFichier(pdfNouveau.name)).slice(0, 50).replace(/-+$/, "") || "document") + "-" + Date.now().toString(36) + ".pdf";
+        await gh("site/docs/" + nomPdf, { method: "PUT", body: JSON.stringify({ message: "Actualités : document " + nomPdf, content: versB64(new Uint8Array(await pdfNouveau.arrayBuffer())), branch: BRANCHE }) });
+        pdf = "/docs/" + nomPdf;
+      }
+      sablier(brouillon ? "Enregistrement du brouillon…" : publication ? "Programmation…" : "Publication…");
       let sha = edition ? edition.sha : undefined;
       if (!edition) { const existe = await gh(chemin + "?ref=" + BRANCHE); if (existe) throw new Error("existe"); }
-      const contenu = ecrire({ title: titre, date, categorie, image, resume: f.resume.value.trim().replace(/\s+/g, " "), brouillon }, edition ? edition.autres : [], f.texte.value);
+      const contenu = ecrire({ title: titre, date, categorie, image, resume: f.resume.value.trim().replace(/\s+/g, " "), brouillon, publication, pdf, pdf_titre: f.pdfTitre.value.trim() }, edition ? edition.autres : [], f.texte.value);
       await gh(chemin, { method: "PUT", body: JSON.stringify({ message: (edition ? "Actualités : modification de " : "Actualités : nouvel article ") + chemin.split("/").pop(), content: texteB64(contenu), branch: BRANCHE, ...(sha ? { sha } : {}) }) });
       sablier(false);
       const s = slugFichier(chemin.split("/").pop());
-      $("#fini-titre").textContent = brouillon ? "Brouillon enregistré" : "C'est publié !";
+      $("#fini-titre").textContent = brouillon ? "Brouillon enregistré" : publication ? "C'est programmé !" : "C'est publié !";
       $("#fini-texte").textContent = brouillon
         ? "Dans 2 minutes environ, vous pourrez le relire sur votre site. Il reste invisible pour vos visiteurs tant que vous ne le publiez pas."
+        : publication ? "Votre actualité sera publiée " + quandFR(publication) + ". D'ici là, vous pouvez la relire (dans 2 minutes) ou la modifier dans « Mes actualités »."
         : "Votre actualité sera visible sur votre site dans 2 minutes environ.";
       $("#fini-voir").href = "blog/" + s + ".html";
-      $("#fini-voir").textContent = brouillon ? "Relire le brouillon" : "Voir sur le site";
+      $("#fini-voir").textContent = brouillon || publication ? "Relire l'article" : "Voir sur le site";
       onglet("fini");
     } catch (e) {
       sablier(false);
@@ -233,12 +292,13 @@
       $("#liste-etat").textContent = articles.length ? articles.length + " actualité" + (articles.length > 1 ? "s" : "") : "Aucune actualité pour le moment.";
       $("#liste").innerHTML = articles.map((a, i) => {
         const d = a.donnees, br = d.brouillon === "true" || d.brouillon === true, img = cheminImg(d.image);
+        const prog = !br && d.publication && new Date(d.publication) > new Date();
         return `<div class="ligne">
   <div class="vignette">${img ? `<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove()">` : "“"}</div>
   <div class="ligne-txt">
-    <span class="etat ${br ? "brouillon" : "en-ligne"}">${br ? "Brouillon" : "En ligne"}</span>
+    <span class="etat ${br ? "brouillon" : prog ? "programme" : "en-ligne"}">${br ? "Brouillon" : prog ? "Programmé · " + esc(quandFR(d.publication)) : "En ligne"}</span>
     <strong>${esc(d.title || a.nom)}</strong>
-    <small>${esc(d.categorie || "Actualité")} · ${esc(dateFR(String(d.date || "").slice(0, 10)))}</small>
+    <small>${esc(d.categorie || "Actualité")} · ${esc(dateFR(String(d.date || "").slice(0, 10)))}${d.pdf ? " · PDF joint" : ""}</small>
     <div class="ligne-actions"><button data-modif="${i}">Modifier</button><a href="blog/${slugFichier(a.nom)}.html" target="_blank" rel="noopener">Voir</a><button class="suppr" data-suppr="${i}">Supprimer</button></div>
   </div></div>`;
       }).join("");
@@ -250,11 +310,14 @@
     const d = a.donnees;
     edition = { chemin: a.chemin, sha: a.sha, autres: a.autres };
     photoNouvelle = null; photoActuelle = d.image || "";
+    pdfNouveau = null; pdfActuel = d.pdf || ""; f.pdfTitre.value = d.pdf_titre || "";
+    const prog = d.publication && new Date(d.publication) > new Date();
+    f.programme.value = prog ? isoVersLocal(d.publication) : "";
     f.titre.value = d.title || ""; f.resume.value = d.resume || ""; f.texte.value = a.corps.trim();
     f.date.value = String(d.date || "").slice(0, 10);
-    document.querySelector(`input[name=pub][value=${d.brouillon === "true" || d.brouillon === true ? "brouillon" : "publier"}]`).checked = true;
+    document.querySelector(`input[name=pub][value=${d.brouillon === "true" || d.brouillon === true ? "brouillon" : prog ? "programmer" : "publier"}]`).checked = true;
     $("#titre-form").textContent = "Modifier l'actualité"; $("#bouton-annuler").hidden = false;
-    choisirCategorie(d.categorie || "Actualité"); majPhoto(); majBouton(); erreur(""); onglet("ecrire");
+    choisirCategorie(d.categorie || "Actualité"); majPhoto(); majPdf(); majBouton(); erreur(""); onglet("ecrire");
   }
   async function supprimer(a) {
     if (!confirm("Supprimer « " + (a.donnees.title || a.nom) + " » ? Elle disparaîtra du site dans 2 minutes.\n\nAstuce : pour la retirer sans la perdre, ouvrez-la et choisissez « Garder en brouillon ».")) return;

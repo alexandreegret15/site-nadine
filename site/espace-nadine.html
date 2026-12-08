@@ -89,13 +89,41 @@
         </div>
         <textarea id="f-texte" rows="10" placeholder="Écrivez comme dans un e-mail. Laissez une ligne vide entre deux paragraphes."></textarea>
 
-        <label for="f-date">Date</label>
-        <input id="f-date" type="date" required>
-
-        <div class="choix-pub">
-          <label class="option"><input type="radio" name="pub" value="publier" checked><span><strong>Publier maintenant</strong><small>Visible par tous dans 2 minutes</small></span></label>
-          <label class="option"><input type="radio" name="pub" value="brouillon"><span><strong>Garder en brouillon</strong><small>Visible seulement par vous, pour relire</small></span></label>
+        <span class="label">Document PDF <small>(facultatif : plaquette, dossier, guide…)</small></span>
+        <div class="pdf-zone" id="pdf-zone">
+          <label class="btn btn-clair pdf-choisir" id="pdf-choisir">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V9h5.5L13 3.5Z"/></svg>
+            Joindre un PDF
+            <input id="f-pdf" type="file" accept="application/pdf,.pdf" hidden>
+          </label>
+          <div class="pdf-joint" id="pdf-joint" hidden>
+            <span class="pdf-icone" aria-hidden="true">PDF</span>
+            <div class="pdf-infos"><strong id="pdf-nom"></strong><small id="pdf-taille"></small></div>
+            <button type="button" class="lien-discret" id="pdf-retirer">Retirer</button>
+          </div>
+          <div id="pdf-titre-zone" hidden>
+            <label for="f-pdf-titre">Nom affiché sur le bouton de téléchargement</label>
+            <input id="f-pdf-titre" maxlength="80" placeholder="Ex. : Plaquette de la maison">
+          </div>
         </div>
+
+        <span class="label">Quand publier ?</span>
+        <div class="choix-pub">
+          <label class="option"><input type="radio" name="pub" value="publier" checked><span><strong>Maintenant</strong><small>Visible par tous dans 2 minutes</small></span></label>
+          <label class="option"><input type="radio" name="pub" value="programmer"><span><strong>Programmer</strong><small>À la date et l'heure de votre choix</small></span></label>
+          <label class="option"><input type="radio" name="pub" value="brouillon"><span><strong>Brouillon</strong><small>Visible seulement par vous, pour relire</small></span></label>
+        </div>
+        <div class="programme" id="zone-programme" hidden>
+          <label for="f-programme">Date et heure de publication</label>
+          <input id="f-programme" type="datetime-local" step="900">
+          <p class="petit">L'article apparaîtra sur votre site dans l'heure qui suit l'heure choisie.</p>
+        </div>
+
+        <div id="zone-date">
+          <label for="f-date">Date affichée sur l'article</label>
+          <input id="f-date" type="date" required>
+        </div>
+
 
         <p class="erreur" id="erreur-form" hidden></p>
         <div class="actions">
@@ -115,6 +143,7 @@
           </div>
         </article>
         <div class="prose" id="ap-texte"></div>
+        <div class="ap-pdf" id="ap-pdf" hidden><span class="pdf-icone" aria-hidden="true">PDF</span><span><strong id="ap-pdf-nom"></strong><small>Télécharger le document PDF</small></span></div>
       </aside>
     </div>
   </section>

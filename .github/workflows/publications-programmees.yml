@@ -1,0 +1,40 @@
+# Publie à l'heure prévue les actualités programmées depuis l'Espace Nadine.
+# Toutes les heures, vérifie si un article programmé a atteint son heure sans être encore en ligne ;
+# seulement dans ce cas, reconstruit et republie le site (sans relancer la reprise des annonces).
+name: Publications programmées
+
+on:
+  schedule:
+    - cron: "3 * * * *"   # chaque heure à hh:03 (GitHub peut décaler de quelques minutes)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - name: Un article programmé est-il arrivé à son heure ?
+        id: verif
+        run: node blog/programmes.mjs
+      - name: Construire le site
+        if: steps.verif.outputs.a_publier == 'true'
+        run: npm run blog
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.verif.outputs.a_publier == 'true'
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        if: steps.verif.outputs.a_publier == 'true'

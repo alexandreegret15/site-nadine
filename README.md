@@ -37,6 +37,15 @@ en brouillon, modifier ou supprimer ses actualités. Code : `site/espace-nadine.
 `site/js/espace-nadine.js`, `site/css/espace-nadine.css`. Les fichiers sont écrits dans `articles/`
 (et les photos, déjà réduites à 1600 px, dans `site/img/blog/`) par l'API GitHub.
 
+Programmer : « Quand publier ? » → Programmer, date et heure. Le fichier reçoit `publication:` (heure de
+Paris avec fuseau) ; tant que l'heure n'est pas passée, l'article est traité comme un brouillon (lien seul,
+liste sur /blog/apercu.html). La tâche horaire `.github/workflows/publications-programmees.yml`
+(`blog/programmes.mjs`) republie le site dès qu'un article programmé est arrivé à son heure : publication
+dans l'heure qui suit.
+
+PDF joint : un PDF par article (15 Mo max), enregistré dans `site/docs/`, champs `pdf:` et `pdf_titre:` ;
+l'article affiche un bouton « Télécharger le document PDF » avec sa taille.
+
 Mise en route (Alexandre, une fois) :
 1. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** →
    Generate new token. Nom « Espace Nadine », durée la plus longue proposée,
