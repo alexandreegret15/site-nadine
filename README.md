@@ -32,24 +32,35 @@ Coût : 0 € (GitHub gratuit). Nom de domaine en option, environ 10 €/an (ex.
 Les articles sont des fichiers texte dans `articles/`. On les écrit avec **Pages CMS**, un éditeur
 en ligne gratuit qui se branche sur le dépôt GitHub (réglages dans `.pages.yml`).
 
-1. Aller sur https://app.pagescms.org et se connecter avec le compte GitHub du site
-   (une seule fois : autoriser l'accès au dépôt `site-nadine`).
-2. Ouvrir **Actualités** → **Ajouter** (ou cliquer sur un article pour le modifier).
-3. Remplir : titre, date, catégorie, photo de couverture (facultative), résumé, texte.
-   La barre d'outils du texte gère gras, titres, listes, liens et images.
-4. **Enregistrer**. Le site se republie tout seul en 2 minutes environ.
-   Cocher « Brouillon » pour enregistrer sans publier.
+### Mise en route (Alexandre, une seule fois, ≈ 10 min)
 
-Nadine peut avoir son propre accès : l'inviter comme collaboratrice du dépôt
-(Settings → Collaborators) ; elle crée un compte GitHub gratuit et se connecte à Pages CMS pareil.
+1. Aller sur https://app.pagescms.org, **Sign in with GitHub**, puis installer l'application
+   Pages CMS sur le dépôt `site-nadine` uniquement.
+2. Ouvrir le projet `site-nadine` → menu **Collaborators** → **Invite collaborator** →
+   saisir l'adresse e-mail de Nadine.
+3. Nadine reçoit un e-mail, clique sur le lien et se connecte avec cette même adresse
+   (code reçu par e-mail). **Pas besoin de compte GitHub** ; elle ne voit que les Actualités
+   et ne peut pas toucher au reste du site.
 
-Les deux articles fournis sont des exemples à modifier ou supprimer.
-Le style des pages Actualités est repris automatiquement de `site/index.html`
-(`blog/build.mjs`) : changer la charte de l'accueil change aussi le blog. La page d'accueil
-affiche les 3 derniers articles et masque la rubrique s'il n'y en a aucun.
+### Publier (Nadine, depuis son téléphone ou son ordinateur)
+
+1. https://app.pagescms.org → **Actualités** → **Ajouter**.
+2. Remplir : titre, date, catégorie, photo (facultative), résumé, texte. Les photos de téléphone
+   sont acceptées telles quelles : le site les réduit et les remet à l'endroit tout seul.
+3. **Enregistrer**. L'article est en ligne en 2 minutes environ.
+
+**Relire avant de publier** : cocher « Brouillon » puis enregistrer. Deux minutes plus tard,
+l'article est visible sur https://immobilier-normandie-nm.fr/blog/apercu.html (page non référencée,
+absente des menus, de l'accueil et de Google). Décocher « Brouillon » et enregistrer pour publier.
+
+Les articles écrits dans Pages CMS sont signés du nom de l'auteur dans l'historique GitHub.
 
 Plan B sans Pages CMS : sur github.com, dossier `articles/`, copier un fichier existant
 et modifier le texte entre les `---` (titre, date…) puis le contenu en dessous.
+
+Le style des pages Actualités est repris automatiquement de `site/index.html`
+(`blog/build.mjs`) : changer la charte de l'accueil change aussi le blog. La page d'accueil
+affiche les 3 derniers articles et masque la rubrique s'il n'y en a aucun.
 
 ## Tester en local
 
