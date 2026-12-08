@@ -29,6 +29,29 @@ Coût : 0 € (GitHub gratuit). Nom de domaine en option, environ 10 €/an (ex.
 
 ## Écrire un article (Actualités), sans coder
 
+### Espace Nadine (recommandé) : https://immobilier-normandie-nm.fr/espace-nadine.html
+
+Page privée aux couleurs du site (absente des menus et de Google), pensée pour le téléphone :
+écrire une actualité (titre, catégorie, photo, résumé, texte, aperçu en direct), publier ou garder
+en brouillon, modifier ou supprimer ses actualités. Code : `site/espace-nadine.html`,
+`site/js/espace-nadine.js`, `site/css/espace-nadine.css`. Les fichiers sont écrits dans `articles/`
+(et les photos, déjà réduites à 1600 px, dans `site/img/blog/`) par l'API GitHub.
+
+Mise en route (Alexandre, une fois) :
+1. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** →
+   Generate new token. Nom « Espace Nadine », durée la plus longue proposée,
+   Repository access : **Only select repositories** → `site-nadine`,
+   Permissions → Repository → **Contents : Read and write**. Copier la clé.
+2. Envoyer à Nadine le lien `https://immobilier-normandie-nm.fr/espace-nadine.html#cle=<la clé>`.
+   À la première ouverture, la clé est gardée sur son téléphone et retirée de l'adresse.
+   Elle ajoute ensuite la page à son écran d'accueil.
+3. À l'expiration de la clé, l'espace affiche « clé plus valable » : en générer une nouvelle.
+
+La clé permet d'écrire dans tout le dépôt (GitHub ne sait pas limiter à un dossier) : elle ne doit
+être donnée qu'à Nadine. En cas de perte du téléphone, la supprimer sur GitHub.
+
+### Pages CMS (solution de secours)
+
 Les articles sont des fichiers texte dans `articles/`. On les écrit avec **Pages CMS**, un éditeur
 en ligne gratuit qui se branche sur le dépôt GitHub (réglages dans `.pages.yml`).
 
