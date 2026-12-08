@@ -135,6 +135,21 @@ document.getElementById("fa").addEventListener("submit", function(e){
 })();
 
 (function(){
+  if (!document.getElementById("fg")) return;
+// Formulaire « guide du vendeur » : la demande arrive chez Nadine, qui envoie le guide par e-mail.
+document.getElementById("fg").addEventListener("submit", function(e){
+  e.preventDefault();
+  var f = e.target, msg = f.querySelector(".msg"), v = function(n){ return f[n].value.trim(); };
+  msg.hidden = false;
+  if (!v("gn") || v("gm").indexOf("@") < 1) { msg.textContent = "Indiquez votre nom et une adresse e-mail valide pour recevoir le guide."; return; }
+  if (!f.ok.checked) { msg.textContent = "Cochez la case pour que Nadine puisse vous envoyer le guide."; return; }
+  envoyerDemande({_subject:"Site : demande du guide vendeur – " + v("gp") + " " + v("gn"), _replyto:v("gm"),
+    "Prénom":v("gp"), "Nom":v("gn"), "E-mail":v("gm"), "Téléphone":v("gt"), "Commune du bien":v("gv"), "Demande":"Envoyer le guide du vendeur (PDF)"},
+    msg, f.querySelector("button"), "Merci ! Nadine vous envoie son guide du vendeur par e-mail très vite.");
+});
+})();
+
+(function(){
   if (!document.getElementById("fe")) return;
 // ---- Outil d'estimation ----
 // Prix médians au m² calculés par estimation/build-prix.mjs à partir des ventes DVF (DGFiP, data.gouv.fr).
