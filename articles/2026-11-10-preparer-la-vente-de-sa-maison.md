@@ -1,12 +1,11 @@
 ---
-title: 5 conseils pour préparer la vente de votre maison
+title: "5 conseils pour préparer la vente de votre maison"
 date: 2026-11-10
-categorie: Conseil
-image: ""
-resume: Quelques gestes simples avant les premières visites font souvent la différence auprès des acheteurs.
+categorie: "Conseil"
+image: "/img/blog/2026-11-10-5-conseils-pour-preparer-la-vente-de-vot-my1qd71x.jpg"
+resume: "Quelques gestes simples avant les premières visites font souvent la différence auprès des acheteurs."
 brouillon: false
 ---
-
 Une maison bien préparée se vend souvent plus vite. Voici les points que je passe en revue avec chaque vendeur.
 
 ## 1. Désencombrer
