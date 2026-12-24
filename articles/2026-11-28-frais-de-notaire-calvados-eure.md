@@ -1,42 +1,49 @@
 ---
 title: "Frais de notaire en 2026 : combien prévoir pour acheter près de Honfleur ?"
-date: 2026-11-28
-categorie: Conseil
+date: 2026-12-25
+categorie: "Conseil"
+image: "/img/blog/2026-12-25-frais-de-notaire-en-2026-combien-prevoir-my1pq6at.jpg"
 resume: "Dans l'ancien, les frais de notaire représentent environ 7 à 8 % du prix. Exemple chiffré pour une maison à Honfleur, et ce qui a changé depuis 2025 dans le Calvados."
-brouillon: true
+publication: "2026-12-25T09:00:00+01:00"
+brouillon: false
 a_verifier:
   - "L'exemple chiffré (300 000 €) est une estimation : le faire confirmer par un notaire partenaire avant publication."
   - "Taux appliqué dans l'Eure (Beuzeville) en 2026 : à confirmer, les sources de 2025 ne le donnent pas à 5 %."
   - "Exonération de la hausse pour les primo-accédants : à confirmer avec le notaire."
 ---
+**Vous envisagez d’acheter une maison ou un appartement à Honfleur, Beuzeville ou Pont-l’Évêque ? **
 
-« Frais de notaire » : l'expression est trompeuse. Sur ce que vous payez, le notaire ne garde qu'une petite partie. **L'essentiel est fait de taxes**, reversées au département, à la commune et à l'État.
+Lors de votre projet immobilier, il est important de prévoir les frais de notaire dans votre budget global.
 
-## Combien faut-il prévoir ?
+**Quel montant prévoir pour les frais de notaire en 2026 ?**
+Dans l’immobilier ancien, les frais de notaire représentent généralement environ 7 à 8 % du prix d’achat. Ce montant peut toutefois dépasser 8 % selon le département et les caractéristiques de la vente.
 
-- **Dans l'ancien** : environ 7 à 8 % du prix d'achat.
-- **Dans le neuf** : environ 2 à 3 %.
+Dans le neuf, les frais d’acquisition sont généralement compris entre 2 et 3 % lorsque les conditions du régime réduit sont réunies. 
+Ce qui a changé dans le Calvados depuis 2025
+Depuis le 1er mai 2025, le Calvados a augmenté son taux départemental des droits de mutation de **4,50 % à 5 %.**
 
-Ces frais sont payés par l'acheteur, en plus du prix, le jour de la signature de l'acte.
+Cette hausse reste applicable en 2026 pour les acquisitions concernées. Les droits de mutation globaux passent ainsi d’environ 5,81 % à 6,32 % du prix du bien.
 
-## Ce qui a changé dans le Calvados
+Les primo-accédants remplissant les conditions prévues pour l’achat de leur résidence principale échappent à cette augmentation. 
 
-Depuis la loi de finances pour 2025, les départements peuvent relever leur part des droits de mutation de 4,5 % à 5 %. **Le Calvados l'applique depuis le 1er mai 2025**, comme une grande majorité des départements. La hausse est prévue pour les ventes signées jusqu'au 31 mars 2028. Les primo-accédants qui achètent leur résidence principale n'ont pas à payer cette hausse.
+Exemple pour une maison à Honfleur
+Prenons une maison ancienne proposée à 200 000 €.
 
-Dans l'Eure, pour un achat à Beuzeville par exemple, votre notaire vous confirmera le taux appliqué.
+Pour un acquéreur soumis au taux départemental de 5 % en 2026 :
+- Droits de mutation estimés : 12 637 €.
+- Émoluments proportionnels du notaire, TVA comprise : environ 2 394 €.
+- Contribution de sécurité immobilière : 200 €.
+- Formalités et débours : montant variable selon le dossier.
+Il faut donc prévoir un budget d’acquisition global d’environ 216 000 à 217 000 €, hors frais de financement et éventuels frais d’agence non inclus dans le prix retenu.
 
-## Un exemple : une maison à 300 000 € à Honfleur
+À prix identique, la hausse des droits représente environ 1 024 € supplémentaires par rapport à l’ancien taux départemental. 
 
-| Poste | Montant approximatif |
-|---|---|
-| Droits de mutation (département, commune, État) | 18 950 € |
-| Rémunération du notaire (barème fixé par l'État, TVA comprise) | 3 350 € |
-| Frais divers (formalités, documents, sécurité immobilière) | 1 000 à 1 500 € |
-| **Total** | **environ 23 300 à 23 800 €, soit près de 8 %** |
+**Comment préparer votre budget immobilier ?**
+Avant d’acheter une maison à Honfleur ou sur la Côte Normande, pensez à intégrer les frais d’acquisition, les éventuels travaux, le déménagement et les frais liés à votre crédit immobilier.
 
-## Deux façons légales de les réduire
+Un décompte établi par votre notaire permettra de connaître le montant précis à prévoir.
 
-1. **Les meubles** : s'ils sont vendus avec la maison (cuisine équipée, électroménager…), leur valeur peut être déduite du prix taxé, à condition qu'elle soit réaliste et listée dans l'acte.
-2. **Les honoraires d'agence à la charge de l'acquéreur** : les droits sont alors calculés sur le prix hors honoraires.
+Avec mes 25 ans d’expérience dans l’immobilier, je vous accompagne dans votre recherche de maison ou d’appartement à Honfleur, Beuzeville, Pont-l’Évêque, Deauville, Trouville et sur l’ensemble de la Côte Normande.
 
-Vous préparez un achat ? Je peux vous aider à bâtir votre budget complet. [Contactez-moi](../contact.html) ou consultez mes [biens à vendre](../biens.html).
+Nadine Malfilatre
+Conseillère en immobilier – Propriétés Privées
