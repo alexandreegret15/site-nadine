@@ -2,7 +2,7 @@
 title: "Taux d’usure immobilier en décembre 2026"
 date: 2026-12-24
 categorie: "Actualité"
-image: "/img/blog/2026-12-24-taux-d-usure-immobilier-en-decembre-2026-my1khp1f.jpg"
+image: "/img/blog/2026-12-24-taux-d-usure-immobilier-en-decembre-2026-my1kiqdm.jpg"
 resume: "Ce qu’il faut savoir"
 brouillon: false
 ---
