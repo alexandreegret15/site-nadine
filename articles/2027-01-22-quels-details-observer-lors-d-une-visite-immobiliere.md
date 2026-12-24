@@ -2,7 +2,7 @@
 title: "Quels détails observer lors d’une visite immobilière ?"
 date: 2027-01-22
 categorie: "Conseil"
-image: "/img/blog/2027-01-22-quels-details-observer-lors-d-une-visite-my1t26ry.jpg"
+image: "/img/blog/2027-01-22-quels-details-observer-lors-d-une-visite-my1t3c57.jpg"
 resume: "Vous allez visiter une maison ou un appartement ? Certains détails peuvent vous éviter de mauvaises surprises."
 publication: "2027-01-22T09:00:00+01:00"
 brouillon: false
