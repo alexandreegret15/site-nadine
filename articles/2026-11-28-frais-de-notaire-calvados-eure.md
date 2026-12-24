@@ -1,10 +1,10 @@
 ---
 title: "Frais de notaire en 2026 : combien prévoir pour acheter près de Honfleur ?"
-date: 2026-12-25
+date: 2027-01-11
 categorie: "Conseil"
 image: "/img/blog/2026-12-25-frais-de-notaire-en-2026-combien-prevoir-my1pq6at.jpg"
 resume: "Dans l'ancien, les frais de notaire représentent environ 7 à 8 % du prix. Exemple chiffré pour une maison à Honfleur, et ce qui a changé depuis 2025 dans le Calvados."
-publication: "2026-12-25T09:00:00+01:00"
+publication: "2027-01-11T09:00:00+01:00"
 brouillon: false
 a_verifier:
   - "L'exemple chiffré (300 000 €) est une estimation : le faire confirmer par un notaire partenaire avant publication."
