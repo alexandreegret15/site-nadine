@@ -1,10 +1,10 @@
 ---
 title: "Bon réveillon"
-date: 2026-12-25
+date: 2026-12-31
 categorie: "Actualité"
 image: "/img/blog/2026-12-25-bon-reveillon-my1pbxju.jpg"
 resume: "En famille ou entre amis"
-publication: "2026-12-25T09:00:00+01:00"
+publication: "2026-12-31T09:00:00+01:00"
 brouillon: false
 ---
 Ce soir, les portes vont s’ouvrir, les verres vont se lever et les maisons vont résonner de rires et de belles conversations.
