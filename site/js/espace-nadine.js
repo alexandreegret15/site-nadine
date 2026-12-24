@@ -95,7 +95,7 @@
 
   // ---------- Mini rendu Markdown pour l'aperçu ----------
   function rendu(md) {
-    const enLigne = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
+    const enLigne = (t) => esc(t).replace(/&lt;u&gt;([\s\S]+?)&lt;\/u&gt;/g, "<u>$1</u>").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
       .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
     return md.trim().split(/\n\s*\n/).map((b) => {
       if (/^#{1,3} /.test(b)) return "<h2>" + enLigne(b.replace(/^#+ /, "")) + "</h2>";
@@ -175,6 +175,7 @@
     const t = f.texte, d = t.selectionStart, fin = t.selectionEnd, sel = t.value.slice(d, fin);
     let ajout;
     if (b.dataset.outil === "gras") ajout = "**" + (sel || "texte en gras") + "**";
+    else if (b.dataset.outil === "souligne") ajout = "<u>" + (sel || "texte souligné") + "</u>";
     else if (b.dataset.outil === "titre") ajout = "\n\n## " + (sel || "Intertitre") + "\n\n";
     else if (b.dataset.outil === "liste") ajout = "\n" + (sel || "premier point\ndeuxième point").split("\n").map((l) => "- " + l).join("\n") + "\n";
     else { const url = prompt("Adresse du lien (commence par https://)", "https://"); if (!url || url === "https://") return; ajout = "[" + (sel || "texte du lien") + "](" + url.trim() + ")"; }
@@ -183,7 +184,7 @@
 
   function majApercu() {
     $("#ap-titre").textContent = f.titre.value.trim() || "Votre titre";
-    $("#ap-resume").textContent = f.resume.value.trim() || (f.texte.value.trim() ? f.texte.value.replace(/[#*\[\]()-]/g, "").trim().slice(0, 160) + "…" : "Votre résumé apparaîtra ici.");
+    $("#ap-resume").textContent = f.resume.value.trim() || (f.texte.value.trim() ? f.texte.value.replace(/<[^>]+>/g, "").replace(/[#*\[\]()-]/g, "").trim().slice(0, 160) + "…" : "Votre résumé apparaîtra ici.");
     $("#ap-cat").textContent = categorie;
     $("#ap-date").textContent = dateFR(f.date.value);
     const src = photoNouvelle ? photoNouvelle.url : cheminImg(photoActuelle);
