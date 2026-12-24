@@ -117,6 +117,7 @@ nav a[aria-current]{color:var(--accent-text)}
 .prose h2{font-size:1.6rem;margin-top:1.8em;color:var(--accent-text)}
 .prose h3{font-size:1.25rem;margin-top:1.5em}
 .prose ul,.prose ol{padding-left:1.3em}
+.prose u{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
 .prose li+li{margin-top:.35em}
 .prose li::marker{color:var(--accent)}
 .prose img{border-radius:14px;margin-inline:auto}
