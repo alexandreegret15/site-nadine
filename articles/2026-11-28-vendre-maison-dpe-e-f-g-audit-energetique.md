@@ -1,14 +1,15 @@
 ---
 title: "Vendre une maison classée E, F ou G : ce que change l'audit énergétique"
-date: 2026-11-28
-categorie: Conseil
+date: 2027-01-15
+categorie: "Conseil"
+image: "/img/blog/2027-01-15-vendre-une-maison-classee-e-f-ou-g-ce-qu-my1pvj9c.jpg"
 resume: "Depuis 2025, l'audit énergétique est obligatoire pour vendre une maison classée E, F ou G. Qui est concerné, ce qu'il contient, et comment le présenter aux acheteurs."
-brouillon: true
+publication: "2027-01-15T09:00:00+01:00"
+brouillon: false
 a_verifier:
   - "Ajouter, si Nadine le souhaite, un prix indicatif d'audit constaté dans le secteur (sans citer de diagnostiqueur)."
   - "Relire le ton : l'article ne cite aucun cas réel de client."
 ---
-
 Beaucoup de maisons de caractère de la Côte Normande, longères, maisons à colombages, maisons de bord de mer, ont un DPE peu flatteur. Ce n'est pas un obstacle à la vente, mais cela demande une étape de plus : **l'audit énergétique**.
 
 ## Qui est concerné ?
