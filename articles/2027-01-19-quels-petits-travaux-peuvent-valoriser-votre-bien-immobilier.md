@@ -1,10 +1,10 @@
 ---
 title: "Quels petits travaux peuvent valoriser votre bien immobilier ?"
-date: 2027-01-19
+date: 2027-02-02
 categorie: "Conseil"
 image: "/img/blog/2027-01-19-quels-petits-travaux-peuvent-valoriser-v-my1t4g1v.jpg"
 resume: "Quelques travaux bien ciblés peuvent améliorer l’attractivité de votre maison ou de votre appartement avant la vente. Peinture, jardin, éclairage et petites réparations peuvent aider les acquéreurs à se projeter."
-publication: "2027-01-19T09:00:00+01:00"
+publication: "2027-02-02T09:00:00+01:00"
 brouillon: false
 ---
 **Quels travaux privilégier avant de vendre ?**
