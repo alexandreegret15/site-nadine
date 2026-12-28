@@ -1,9 +1,10 @@
 ---
 title: "Vendre sa maison vide ou occupée : avantages et conseils"
-date: 2027-03-09
+date: 2026-12-29
 categorie: "Conseil"
 image: "/img/blog/2027-03-09-vendre-sa-maison-vide-ou-occupee-avantag-my7ij0aa.jpg"
 resume: "Faut-il vendre sa maison vide ou continuer à l'habiter pendant les visites ? Chaque situation présente des avantages et des inconvénients, aussi bien pour la présentation du bien que pour l'organisation des visites. Découvrez comment préparer votre maison pour séduire les acquéreurs et réussir votre"
+publication: "2026-12-29T09:00:00+01:00"
 brouillon: false
 ---
 # Vendre sa maison vide ou occupée : quelles conséquences sur la vente ?
