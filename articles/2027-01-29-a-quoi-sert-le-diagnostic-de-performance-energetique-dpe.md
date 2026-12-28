@@ -1,10 +1,10 @@
 ---
 title: "À quoi sert le diagnostic de performance énergétique (DPE) ?"
-date: 2027-01-29
+date: 2027-02-04
 categorie: "Actualité"
 image: "/img/blog/2027-01-29-a-quoi-sert-le-diagnostic-de-performance-my1tdgdg.jpg"
 resume: "Le DPE permet de connaître la performance énergétique de votre logement et son impact sur l’environnement. Il informe les futurs acquéreurs et locataires sur les consommations estimées et les travaux envisageables."
-publication: "2027-01-29T09:00:00+01:00"
+publication: "2027-02-04T09:00:00+01:00"
 brouillon: false
 ---
 **Qu’est-ce que le diagnostic de performance énergétique ?**
