@@ -1,10 +1,10 @@
 ---
 title: "Maison ancienne ou récente : que faut-il comparer avant d'acheter ?"
-date: 2027-03-11
+date: 2027-02-11
 categorie: "Conseil"
 image: "/img/blog/2027-03-11-maison-ancienne-ou-recente-que-faut-il-c-my7kllfm.jpg"
 resume: "Maison ancienne ou récente ? Comparez prix, travaux, DPE, confort et entretien avant d'acheter à Honfleur, Deauville ou sur la Côte Normande."
-publication: "2027-03-11T09:00:00+01:00"
+publication: "2027-02-11T09:00:00+01:00"
 brouillon: false
 ---
 # Maison ancienne ou maison récente : que faut-il comparer avant d'acheter ?
